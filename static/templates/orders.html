@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Все заказы ({{len .Orders}})</h1>
+        </div>
+        
+        <a href="/" class="back-btn">← Назад к поиску</a>
+        
+        <div class="orders-grid">
+            {{if .Orders}}
+                {{range $id, $order := .Orders}}
+                <div class="order-card">
+                    <h3><a href="/order?uid={{$id}}" class="order-link">{{$id}}</a></h3>
+                    <p><strong>Трек номер:</strong> {{$order.TrackNumber}}</p>
+                    <p><strong>Клиент:</strong> {{$order.CustomerID}}</p>
+                    <p><strong>Создан:</strong> {{formatTime $order.DateCreated}}</p>
+                    <p><strong>Товаров:</strong> {{len $order.Items}}</p>
+                    <p><strong>Сумма:</strong> {{formatMoney $order.Payment.Amount $order.Payment.Currency}}</p>
+                </div>
+                {{end}}
+            {{else}}
+                <div style="grid-column: 1 / -1; text-align: center; color: white; padding: 40px;">
+                    <h2>Заказы не найдены</h2>
+                    <p>Заказы появятся здесь после получения через NATS</p>
+                </div>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>

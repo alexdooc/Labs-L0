@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Статистика кэша</h1>
+            <p>Информация о кэше в памяти устройства</p>
+        </div>
+        
+        <a href="/" class="back-btn">← Назад к поиску</a>
+        
+        <div class="cache-info">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">{{.TotalOrders}}</div>
+                    <div class="stat-label">Всего заказов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{.Timestamp}}</div>
+                    <div class="stat-label">Последнее обновление</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{.TotalOrders}}</div>
+                    <div class="stat-label">Размер кэша</div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Заказы в кэше</h2>
+            
+            <div class="orders-list">
+                {{if .Orders}}
+                    {{range $id, $order := .Orders}}
+                    <div class="order-item">
+                        <a href="/order?uid={{$id}}" class="order-link">{{$id}}</a>
+                        <div class="order-meta">
+                            <span>Трек: {{$order.TrackNumber}}</span>
+                            <span>Создан: {{$order.DateCreated.Format "2006-01-02 15:04"}}</span>
+                        </div>
+                    </div>
+                    {{end}}
+                {{else}}
+                    <div class="empty-state">
+                        <div>Пусто</div>
+                        <h3>В кэше нет заказов</h3>
+                        <p>Заказы появятся здесь после получения через NATS</p>
+                    </div>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
